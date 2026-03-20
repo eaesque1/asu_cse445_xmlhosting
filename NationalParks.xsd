@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<np:schema id="NationalParks"
+    targetNamespace="http://tempuri.org/NationalParks.xsd"
+    elementFormDefault="qualified"
+    xmlns="http://tempuri.org/NationalParks.xsd"
+    xmlns:mstns="http://tempuri.org/NationalParks.xsd"
+    xmlns:np="http://www.w3.org/2001/XMLSchema"
+>
+	<np:element name="NationalParks" type="NationalParksType"/>
+	<np:complexType name="NationalParksType">
+		<np:sequence>
+			<np:element name="NationalPark" type="NationalParkType" minOccurs="1" maxOccurs="unbounded"/>
+		</np:sequence>
+	</np:complexType>
+	<np:complexType name="NationalParkType">
+		<np:sequence>
+			<np:element name="Name" type="np:string" minOccurs="1" maxOccurs="1"/>
+			<np:element name="Phone" type="PhoneType" minOccurs="1" maxOccurs="unbounded"/>
+			<np:element name="Address" type="AddressType" minOccurs="1" maxOccurs="1"/>
+		</np:sequence>
+		<np:attribute name="Rating" type="np:decimal" use="optional"/>
+	</np:complexType>
+	<np:simpleType name="PhoneType">
+		<np:restriction base="np:string">
+			<np:pattern value="[0-9]{3}-[0-9]{3}-[0-9]{4}"/>
+		</np:restriction>
+	</np:simpleType>
+	<np:complexType name="AddressType">
+		<np:sequence>
+			<np:element name="Number" type="np:integer" minOccurs="1" maxOccurs="1"/>
+			<np:element name="Street" type="np:string" minOccurs="1" maxOccurs="1"/>
+			<np:element name="City" type="np:string" minOccurs="1" maxOccurs="1"/>
+			<np:element name="State" type="StateType" minOccurs="1" maxOccurs="1"/>
+			<np:element name="Zip" type="ZipType" minOccurs="1" maxOccurs="1"/>
+		</np:sequence>
+		<np:attribute name="NearestAirport" type="np:string" use="required"/>
+	</np:complexType>
+	<np:simpleType name="StateType">
+		<np:restriction base="np:string">
+			<np:pattern value="[A-Z]{2}"/>
+		</np:restriction>
+	</np:simpleType>
+	<np:simpleType name="ZipType">
+		<np:restriction base="np:string">
+			<np:pattern value="[0-9]{5}"/>
+		</np:restriction>
+	</np:simpleType>
+</np:schema>
